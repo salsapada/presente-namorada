@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Surpresa de Aniversário</title>
+ <style>
+  :root{
+    --bg1:#0b0f2b;
+    --bg2:#1a103a;
+    --card:#12142e;
+    --accent:#ff4d79;
+    --accent-soft:#ff9ab3;
+    --text:#f7f7fb;
+    --gold:#ffd27d;
+  }
+
+  *{
+    box-sizing:border-box;
+    font-family:'Poppins', Inter, system-ui, sans-serif;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    background:radial-gradient(circle at top,var(--bg2),var(--bg1));
+    color:var(--text);
+  }
+
+  .wrap{
+    max-width:1000px;
+    margin:40px auto;
+    padding:30px;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:10px;
+  }
+
+  .logo{
+    width:78px;
+    height:78px;
+    border-radius:22px;
+    background:linear-gradient(135deg,var(--accent-soft),var(--accent));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    box-shadow:0 0 25px rgba(255,77,121,.6);
+  }
+
+  h1{
+    margin:0;
+    font-size:32px;
+    letter-spacing:1px;
+  }
+
+  p.lead{
+    opacity:.9;
+    font-size:15px;
+  }
+
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+    padding:24px;
+    border-radius:22px;
+    margin-top:22px;
+    box-shadow:0 15px 45px rgba(0,0,0,.6);
+    backdrop-filter:blur(6px);
+  }
+
+  .hero{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+
+  .left{
+    padding:10px;
+  }
+
+  .sub{
+    opacity:.8;
+    letter-spacing:1px;
+  }
+
+  .name{
+    font-size:40px;
+    color:var(--accent);
+    margin:6px 0;
+    font-weight:700;
+    text-shadow:0 0 15px rgba(255,77,121,.6);
+  }
+
+  .actions{
+    display:flex;
+    gap:12px;
+    margin-top:14px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    background:linear-gradient(135deg,var(--accent-soft),var(--accent));
+    color:white;
+    padding:12px 18px;
+    border-radius:14px;
+    border:0;
+    cursor:pointer;
+    font-weight:600;
+    font-size:15px;
+    box-shadow:0 8px 25px rgba(255,77,121,.5);
+    transition:.25s;
+  }
+
+  .btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 35px rgba(255,77,121,.7);
+  }
+
+  .btn.ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:none;
+  }
+
+  .gallery{
+    background:linear-gradient(180deg,#0c0f25,#14163a);
+    border-radius:18px;
+    padding:16px;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.6);
+  }
+
+  .photo{
+    width:100%;
+    height:260px;
+    border-radius:16px;
+    overflow:hidden;
+    background:black;
+  }
+
+  .photo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+
+  .controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:12px;
+    font-size:14px;
+    opacity:.9;
+  }
+
+  /* mini game */
+  .hearts{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:16px;
+  }
+
+  .heart{
+    width:60px;
+    height:60px;
+    border-radius:18px;
+    background:linear-gradient(180deg,var(--accent-soft),var(--accent));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 6px 20px rgba(255,77,121,.5);
+    transition:.2s;
+  }
+
+  .heart:hover{
+    transform:scale(1.08);
+  }
+
+  footer{
+    margin-top:22px;
+    text-align:center;
+    opacity:.75;
+    font-size:14px;
+    letter-spacing:1px;
+  }
+
+  /* modal */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(5,5,20,.75);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    backdrop-filter:blur(10px);
+    z-index:40;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+  }
+
+  .overlay.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .modal{
+    width:min(780px,94vw);
+    background:linear-gradient(180deg,#10143a,#0b0f2b);
+    padding:28px;
+    border-radius:24px;
+    box-shadow:0 25px 80px rgba(0,0,0,.8);
+    animation:pop .4s ease;
+  }
+
+  @keyframes pop{
+    from{transform:scale(.9);opacity:0}
+    to{transform:scale(1);opacity:1}
+  }
+
+  .message{
+    font-size:19px;
+    line-height:1.6;
+    margin-top:10px;
+  }
+
+  #confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:30;
+  }
+
+  @media(max-width:768px){
+    .name{font-size:32px}
+    .photo{height:200px}
+  }
+</style>
+
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="wrap">
+    <header>
+      <div class="logo">❤️</div>
+      <div>
+        <h1>Surpresa de Aniversário</h1>
+        <p class="lead">Uma página rápida que você pode personalizar pra sua namorada. Troque fotos, músicas e mensagens.</p>
+      </div>
+    </header>
+
+    <div class="card hero">
+      <div class="left">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <div class="sub">Para:</div>
+            <div class="name" id="destName">Princesa Duda</div>
+            <div style="font-size:14px;opacity:.9">Hoje é o dia da princesa mais linda do mundo 🥳</div>
+          </div>
+          <div>
+            <button class="btn" id="openBtn">Abrir surpresa</button>
+            <button class="btn ghost" id="playBtn">▶ Tocar música</button>
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="gallery">
+            <div class="photo" id="photoWrap"><img src="images/photo1.jpg" alt="foto"></div>
+            <div class="controls">
+              <div>
+                <button class="btn ghost" id="prev">◀</button>
+                <button class="btn ghost" id="next">▶</button>
+              </div>
+          
+        
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <strong>Mini-jogo: Clique nos corações</strong>
+              <div id="score">0 corações</div>
+            </div>
+            <div class="hearts" id="hearts"></div>
+          </div>
+        </div>
+      </div>
+<!-- MINI JOGOS EXTRAS -->
+<div class="card" id="gamesArea">
+  <h2>Mais surpresas pra você 💖</h2>
+
+  <div id="game1"><div class="card" id="quizGame">
+  <strong>Mini-jogo 1: O quanto você me conhece? 💖</strong>
+
+  <p id="quizQuestion"></p>
+
+  <div class="actions">
+    <button class="btn ghost quizBtn"></button>
+    <button class="btn ghost quizBtn"></button>
+    <button class="btn ghost quizBtn"></button>
+  </div>
+
+  <p id="quizFeedback"></p>
+</div>
+
+</div></div>
+  <div id="game2"><div class="card">
+  <strong>Mini-jogo 2: Monte a frase 💌</strong>
+  <div class="actions" id="words"></div>
+  <p id="phraseResult"></p>
+</div>
+</div>
+  <div id="game3"><div class="card">
+  <strong>Mini-jogo 3: Nossa história ⏳</strong>
+  <div class="actions">
+    <button class="btn ghost timeline">Primeira vista</button>
+    <button class="btn ghost timeline">Primeiro apaixonado</button>
+    <button class="btn ghost timeline">primeiro contado</button>
+    <button class="btn ghost timeline">primeiro beijo</button>
+    <button class="btn ghost timeline">primeiro encontro</button>
+    <button class="btn ghost timeline">primeiro pedido</button>
+    <button class="btn ghost timeline">e hoje?</button>
+  </div>
+  <p id="timelineText"></p>
+</div>
+</div>
+  <div id="game4"><div class="card">
+  <strong>Mini-jogo final: Minhas promessas 💍</strong>
+  <div class="actions" id="promises"></div>
+  <p id="finalUnlock"></p>
+</div>
+</div>
+</div>
+
+     <div class="card" id="finalMessage" style="display:none">
+  <h2>Pra finalizar…</h2>
+  <p class="message">
+  E assim, meu amor, essa pequena surpresa chega ao fim…
+mas o que sinto por você não tem final, não tem pausa,
+não tem limite,
+
+Cada detalhe aqui foi feito pensando no seu sorriso,
+no seu jeitinho, na sua luz.
+Você é meu melhor dia, minha paz e meu futuro,
+
+Que esse novo ano da sua vida venha com sonhos realizados,
+momentos inesquecíveis e com a certeza de que,
+independente do que aconteça,
+eu estarei aqui, com você, por você e para você,
+
+Obrigado por existir,
+Obrigado por ser você ,
+Eu te amo hoje, amanhã e sempre 💖
+
+  </p>
+</div>
+
+</div>
+
+
+    </div>
+
+    <footer>Feito pelo seu amor💖</footer>
+  </div>
+
+  <!-- Modal com mensagem (substitua o texto com sua mensagem pessoal) -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2 id="modalTitle">Feliz Aniversário!</h2>
+      <p class="message" id="modalMsg"></p>
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" id="closeBtn">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="audio/happy.mp3" preload="auto" volume="0.3"></audio>
+
+  <script>
+    /* ====== CONFIGURAÇÕES QUE VOCÊ PODE MUDAR ======
+       Substitua os valores abaixo com os seus.
+    */
+    const GIRL_NAME = 'Princesa Duda'; // coloque o nome dela
+    const IMAGES = ['images/foto1.jpeg','images/foto2.jpeg','images/foto3.jpeg','images/foto4.jpeg','images/foto5.jpeg','images/foto6.jpeg','images/foto7.jpeg','images/foto8.jpeg','images/foto9.jpeg','images/foto10.jpeg'];
+    const MESSAGE = `Oiii amor, tudo bem?? então você sabe que não sou muito bom com mensagens nem textos kkkk, mas enfim vou tentar, estou aqui vida para te desejar um felizzz aniversárioooooo meu amooooor, olha bb aproveita hoje viu, o dia é seu minha gatinha, então faça dele o melhor dia, saiba que eu te amo muito meu amor, pode contar comigo pra tudo viu, estou com você pra sempre minha gata, vamos construir nosso futuro juntos como um foguete voando em direção ao seu destino minha bela e linda cachinhos💖`;
+    // ==============================================
+
+    // init texts
+    document.getElementById('destName').textContent = GIRL_NAME;
+    const photoWrap = document.getElementById('photoWrap');
+    let idx = 0;
+    function showPhoto(i){
+      const img = photoWrap.querySelector('img');
+      img.src = IMAGES[i%IMAGES.length];
+    }
+    showPhoto(0);
+    document.getElementById('next').onclick = ()=>{ idx=(idx+1)%IMAGES.length; showPhoto(idx)};
+    document.getElementById('prev').onclick = ()=>{ idx=(idx-1+IMAGES.length)%IMAGES.length; showPhoto(idx)};
+
+    // modal + typing effect
+    const overlay = document.getElementById('overlay');
+    const modalMsg = document.getElementById('modalMsg');
+    const openBtn = document.getElementById('openBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    document.getElementById('modalTitle').textContent = `Feliz aniversário, ${GIRL_NAME}!`;
+
+    function typeWrite(text, el, speed=25){
+      el.textContent = '';
+      let i=0;
+      const t = setInterval(()=>{ el.textContent += text[i++]; if(i>=text.length) clearInterval(t); }, speed);
+    }
+    openBtn.onclick = ()=>{ overlay.classList.add('show'); typeWrite(MESSAGE, modalMsg); startConfetti(); playMusic(); }
+    closeBtn.onclick = ()=>{ overlay.classList.remove('show'); stopConfetti(); }
+
+    // music controls
+    const audio = document.getElementById('bgMusic');
+    audio.volume = 0.3; // volume inicial (0.0 a 1.0)
+    document.getElementById('playBtn').onclick = ()=>{ if(audio.paused) { audio.play(); document.getElementById('playBtn').textContent='⏸ Pausar'; } else { audio.pause(); document.getElementById('playBtn').textContent='▶ Tocar música'; } }
+    function playMusic(){ audio.currentTime = 0; audio.play().catch(()=>{}); }
+
+    // small hearts game
+    const heartsWrap = document.getElementById('hearts');
+    const scoreEl = document.getElementById('score');
+    let score = 0;
+    for(let i=0;i<8;i++){
+      const h = document.createElement('div'); h.className='heart'; h.innerHTML='❤';
+      h.onclick = ()=>{ score++; h.style.opacity=.4; h.style.transform='scale(.6)'; h.style.pointerEvents='none'; scoreEl.textContent = score + (score==1? ' coração' : ' corações'); if(score===8) { openBtn.textContent='Reabrir mensagem'; startConfetti(); } }
+      heartsWrap.appendChild(h);
+    }
+
+    /* ===== confetti (simples) ===== */
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W=canvas.width=innerWidth, H=canvas.height=innerHeight;
+    window.addEventListener('resize', ()=>{ W=canvas.width=innerWidth; H=canvas.height=innerHeight; });
+
+    const confettiPieces = [];
+    function rand(min,max){return Math.random()*(max-min)+min}
+    function startConfetti() {
+  for (let i = 0; i < 120; i++) {
+    confettiPieces.push({
+      x: rand(0, W),
+      y: rand(-H, 0),
+      r: rand(6, 14),
+      d: rand(1, 4),
+      vx: rand(-1, 1),
+      vy: rand(2, 6),
+      c: ['#ff5c8a', '#ffd56b', '#9af6ff', '#b38bff'][Math.floor(rand(0, 4))]
+    });
+  }
+
+  if (!confettiLoop) {
+    confettiLoop = requestAnimationFrame(drawConfetti);
+  }
+
+  // 🔥 LIMPA TIMER ANTIGO
+  if (confettiTimeout) clearTimeout(confettiTimeout);
+
+  // ⏳ PARA O CONFETE APÓS 7 SEGUNDOS
+  confettiTimeout = setTimeout(() => {
+    stopConfetti();
+  }, 7000);
+}
+
+   function stopConfetti() {
+  if (confettiLoop) cancelAnimationFrame(confettiLoop);
+  confettiLoop = 0;
+  confettiPieces.length = 0;
+  clearCanvas();
+
+  if (confettiTimeout) {
+    clearTimeout(confettiTimeout);
+    confettiTimeout = null;
+  }
+}
+ 
+    function clearCanvas(){ ctx.clearRect(0,0,W,H); }
+    function drawConfetti(){ clearCanvas(); for(const p of confettiPieces){ ctx.fillStyle=p.c; ctx.beginPath(); ctx.ellipse(p.x,p.y,p.r,p.r/1.4,0,0,Math.PI*2); ctx.fill(); p.x += p.vx; p.y += p.vy + Math.sin(p.x/20)*0.4; if(p.y>H+20){ p.y = rand(-50, -10); p.x = rand(0,W); } }
+      confettiLoop = requestAnimationFrame(drawConfetti);
+    }
+    let confettiLoop = 0;
+    let confettiTimeout = null;
+
+    // small polish: allow Enter to open
+    document.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ openBtn.click(); } if(e.key==='Escape'){ overlay.classList.remove('show'); stopConfetti(); } });
+
+    // prevent autoplay issues on mobile: only play after user gesture; we try-catch.
+    audio.addEventListener('play', ()=>{ document.getElementById('playBtn').textContent='⏸ Pausar'; });
+    audio.addEventListener('pause', ()=>{ document.getElementById('playBtn').textContent='▶ Tocar música'; });
+const quizQuestions = [
+  {
+    question: "Qual apelido eu mais uso com você?",
+    options: ["Vida", "bb", "Amor"],
+    correct: 1,
+    rightMsg: "Óbvio 😌 minha princesa 💖",
+    wrongMsg: "Errou 😅 mas continua sendo minha princesa"
+  },
+  {
+    question: "O que eu mais gosto de fazer com você?",
+    options: ["Assistir filme", "Ficar abraçado", "Qualquer coisa juntos"],
+    correct: 2,
+    rightMsg: "Isso mesmo 💕 só de estar com você já é perfeito",
+    wrongMsg: "Errado 😜 a resposta certa é: tudo com você"
+  },
+  {
+    question: "Quem eu amo mais no mundo?",
+    options: ["Minha namorada", "Você", "Todas as opções"],
+    correct: 2,
+    rightMsg: "Pegadinha 😏 mas você acertou 💖",
+    wrongMsg: "Era pegadinha kkk 😆"
+  },
+  {
+    question: "Quem eu gosto mais?",
+    options: ["charlot", "franjola", "Todas as opções"],
+    correct: 2,
+    rightMsg: "você acertou 💖",
+    wrongMsg: "errou pegadinha kkk 😆"
+  },
+  {
+    question: "comida favorita nossa juntos",
+    options: ["macarronadaa", "lasanha", "strogonoff"],
+    correct: 0,
+    rightMsg: "uhullllll parabens💖",
+    wrongMsg: "nao acredito que errou😆"
+  },
+  {
+    question: "quem é a pessoa mais linda do mundo",
+    options: ["duda milani", "carlos miguel", "ESCANOOOOR"],
+    correct: 0,
+    rightMsg: "como voce acertou?? 💖",
+    wrongMsg: "ahhahahahahahahhhaaa😆"
+  },
+  {
+    question: "animal preferido meuuuu",
+    options: ["tucano", "gato", "puma"],
+    correct: 2,
+    rightMsg: " você acertou te amo 💖",
+    wrongMsg: "Era pegadinha kkk 😆"
+  }
+];
+/* ===== MINI GAME 1 — QUIZ ===== */
+
+let currentQuiz = 0;
+
+const quizQuestionEl = document.getElementById("quizQuestion");
+const quizBtns = document.querySelectorAll(".quizBtn");
+const quizFeedback = document.getElementById("quizFeedback");
+
+function loadQuiz() {
+  const q = quizQuestions[currentQuiz];
+
+  quizQuestionEl.textContent = q.question;
+  quizFeedback.textContent = "";
+
+  quizBtns.forEach((btn, i) => {
+    btn.style.display = "inline-block";
+    btn.disabled = false;
+    btn.textContent = q.options[i];
+    btn.onclick = () => checkAnswer(i);
+  });
+}
+
+function checkAnswer(index) {
+  const q = quizQuestions[currentQuiz];
+
+  quizBtns.forEach(btn => btn.disabled = true);
+
+  if (index === q.correct) {
+    quizFeedback.textContent = q.rightMsg;
+    startConfetti();
+  } else {
+    quizFeedback.textContent = q.wrongMsg;
+  }
+
+  setTimeout(() => {
+    currentQuiz++;
+
+    if (currentQuiz < quizQuestions.length) {
+      loadQuiz();
+    } else {
+      quizQuestionEl.textContent = "Você terminou o mini-jogo 💖";
+      quizFeedback.textContent =
+        "Agora sabemos oficialmente: você me conhece melhor que ninguém.";
+
+      quizBtns.forEach(btn => btn.style.display = "none");
+
+      startConfetti();
+    }
+  }, 1800);
+}
+
+// inicia o quiz
+loadQuiz();
+
+/* ===== MINI GAME 2 — MONTE A FRASE ===== */
+
+const correctPhrase = ["Eu", "te", "amo", "para", "sempre"];
+let currentPhrase = [];
+
+const wordsDiv = document.getElementById("words");
+const phraseResult = document.getElementById("phraseResult");
+
+function startPhraseGame() {
+  wordsDiv.innerHTML = "";
+  phraseResult.textContent = "";
+  currentPhrase = [];
+
+  const shuffled = [...correctPhrase].sort(() => Math.random() - 0.5);
+
+  shuffled.forEach(word => {
+    const btn = document.createElement("button");
+    btn.className = "btn ghost";
+    btn.textContent = word;
+
+    btn.onclick = () => {
+      currentPhrase.push(word);
+      btn.disabled = true;
+
+      // verificação passo a passo
+      for (let i = 0; i < currentPhrase.length; i++) {
+        if (currentPhrase[i] !== correctPhrase[i]) {
+          phraseResult.textContent = "Ops 😅 tenta de novo!";
+          setTimeout(startPhraseGame, 1200);
+          return;
+        }
+      }
+
+      // frase completa
+      if (currentPhrase.length === correctPhrase.length) {
+        phraseResult.textContent = "Perfeito 💖 você acertou!";
+        startConfetti();
+      }
+    };
+
+    wordsDiv.appendChild(btn);
+  });
+}
+
+startPhraseGame();
+
+const timelineTexts = [
+  "Nessa epoca nós se odiava lembra,mas no fundo a gente se gostava kkkk 💖",
+  "Claramento você tinha uma quedinha por mim na viagem, mas quem realmente se apaixonou primeiro foi o lindo que vos fala, nao resisti ao seu charme kkk",
+  "Aiai lembra quando terminei com a biscate entao, nosso primeiro contado era ficar abraçados por horas era tao bom vida, dois apaixonados kkk ❤️",
+  "Esse beijo kkkkkkkk😂😂",
+  "Lembro bem foi na nawiki açai, foi muito engraçado eu disperdiçei a vovo ficou triste 😓😓",
+  "RAFAELLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "Hoje? Hoje esse casal é o mais lindo do mundo, com varias comedias né bb kkkk, mas sabe apesar das brigas e vexames, eles se amam e muito e sempre irão, até o fim dos tempos❤💖"
+];
+
+document.querySelectorAll(".timeline").forEach((btn,i)=>{
+  btn.onclick=()=>{
+    document.getElementById("timelineText").textContent = timelineTexts[i];
+  };
+});
+const promises = [
+  "Te amar todos os dias",
+  "Te apoiar sempre",
+  "Cuidar do nosso futuro",
+  "Proteger você de todo mal",
+  "Nunca te trair",
+  "Estar contigo até a morte",
+  "Eu te prometo amor sabe oque? te prometo o mundo e muito mais gatinha"
+];
+
+let promisesDone = 0;
+const promisesDiv = document.getElementById("promises");
+
+promises.forEach(text=>{
+  const b = document.createElement("button");
+  b.className="btn ghost";
+  b.textContent=text;
+  b.onclick=()=>{
+    b.style.opacity=.5;
+    b.disabled=true;
+    promisesDone++;
+   if(promisesDone === promises.length){
+  document.getElementById("finalUnlock").textContent =
+    "Você desbloqueou a mensagem final 💖";
+
+  document.getElementById("finalMessage").style.display = "block";
+  document.getElementById("finalMessage").scrollIntoView({ behavior: "smooth" });
+
+  startConfetti();
+}
+
+  };
+  promisesDiv.appendChild(b);
+});
+
+  </script>
+</body>
+</html>
